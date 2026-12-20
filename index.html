@@ -63,23 +63,24 @@
   <article class="project wrap" id="ankle-robot">
     <header class="project-head">
       <h3>Ankle Perturberator Robot <span class="tag">Ongoing research</span></h3>
-      <p class="meta">Neuromuscular and Rehabilitation Robotics Laboratory, University of Michigan, 2026 to present.<br>Mechanism design, contact and fatigue analysis, material selection.</p>
+      <p class="meta">Neuromuscular and Rehabilitation Robotics Laboratory, University of Michigan, 2026 to present.<br>Mechanism design, finite element analysis, solenoid drive electronics, cost analysis.</p>
     </header>
     <div class="project-body">
       <div class="project-text">
-        <p>Ankle impedance testing currently relies on an expensive lab robot that clinics can't access. I'm designing the latch for a low-cost alternative. It has to hold the platform against a 60 N·m torque, which puts 354 N on the latch, release on command from a solenoid, and reset with no power.</p>
+        <p>Ankle impedance testing relies on motorized lab robots that are too expensive for routine clinical use. Our team is building a low-cost passive alternative that drives the platform with preloaded springs instead of a motor. I designed the latch that holds the platform level against the springs, releases on command from a 12 V solenoid, and re-engages on its own when the platform is reset.</p>
         <ul>
-          <li>Designed a self-relocking 7075-T6 latch hook in SolidWorks, placed about the platform pivot to minimize latch force</li>
-          <li>Ran hook stress and hook-to-shaft contact analysis in ANSYS, with frictionless contact and a refined mesh at the contact face</li>
-          <li>Chose a contactless LVIT over encoder and IMU options for motion sensing</li>
+          <li>Designed a hook and stepped shaft latch in SolidWorks with a 1° locking angle, so a small solenoid can release a 330 N load with about 6 N of pull</li>
+          <li>Verified the hook and shaft with ANSYS stress and frictional contact analysis, a mesh convergence study and modified Goodman fatigue checks</li>
+          <li>Designed the Arduino and MOSFET solenoid drive circuit, drew seven custom parts for machining, and costed the latch at $444</li>
         </ul>
         <table class="fcf">
           <caption>Results so far</caption>
-          <tr><th scope="row">Latch load analyzed</th><td>354 N, from 60 N·m platform torque</td></tr>
-          <tr><th scope="row">Hook, 7075-T6</th><td>39.4 MPa max. Yield SF 12.8, fatigue SF 4.1</td></tr>
-          <tr><th scope="row">Shaft, 1215 steel</th><td>73.5 MPa max. Yield SF 5.6, fatigue SF 3.7</td></tr>
-          <tr><th scope="row">Max deformation</th><td>0.016 mm</td></tr>
-          <tr><th scope="row">Next</th><td>Build and test</td></tr>
+          <tr><th scope="row">Latch load</th><td>330 N</td></tr>
+          <tr><th scope="row">Release force</th><td>About 6 N, against 16 N of solenoid pull</td></tr>
+          <tr><th scope="row">Hook, 7075-T6</th><td>35.9 MPa max. Yield SF 14, fatigue SF 6</td></tr>
+          <tr><th scope="row">Stepped shaft, 1215 steel</th><td>55.5 MPa max. Yield SF 7.5, fatigue SF 5.7, the critical part</td></tr>
+          <tr><th scope="row">Cost</th><td>$444 for the latch and electronics, about 9% of the device</td></tr>
+          <tr><th scope="row">Next</th><td>Machine and test</td></tr>
         </table>
       </div>
       <div class="figs">
@@ -93,16 +94,20 @@
               <button type="button" aria-pressed="true" data-state="latched">Latched</button>
               <button type="button" aria-pressed="false" data-state="released">Released</button>
             </div>
-            <span id="latch-note">Holding 354 N with no power.</span>
+            <span id="latch-note">Holding 330 N with no power.</span>
           </figcaption>
         </figure>
-        <figure class="plot">
-          <img src="assets/img/ankle-fea-hook.webp" width="1260" height="728" alt="ANSYS stress plot of the latch hook, peak at the notch" loading="lazy">
-          <figcaption>Latch hook stress, 39.4 MPa max</figcaption>
+        <figure class="even">
+          <img src="assets/img/ankle-cycle.webp" width="1100" height="604" alt="Diagram of the five steps of each trial: latched, release, perturbation, reset and re-engage" loading="lazy">
+          <figcaption>Operating cycle for each trial</figcaption>
         </figure>
-        <figure class="plot">
-          <img src="assets/img/ankle-fea-shaft.webp" width="899" height="540" alt="ANSYS stress plot of the shaft, peak at the contact with the hook" loading="lazy">
-          <figcaption>Shaft stress in contact, 73.5 MPa max</figcaption>
+        <figure class="even">
+          <img src="assets/img/ankle-fea-hook.webp" width="1100" height="653" alt="ANSYS von Mises stress and total deformation plots of the latch hook" loading="lazy">
+          <figcaption>Latch hook, 35.9 MPa max stress</figcaption>
+        </figure>
+        <figure class="span-2">
+          <img src="assets/img/ankle-fea-contact.webp" width="1600" height="523" alt="ANSYS contact analysis: stress in the stepped shaft, stress in the hook, and contact pressure on the shaft" loading="lazy">
+          <figcaption>Hook and shaft contact analysis, 55.5 MPa max in the shaft</figcaption>
         </figure>
         </div>
     </div>
@@ -273,8 +278,8 @@
         <p class="where">Ann Arbor, MI</p>
         <p class="desc topic">Topic: Low-Cost Ankle Perturbation Robot Design for Clinical Impedance Testing</p>
         <ul class="desc bullets">
-          <li>Designed a self-relocking, solenoid-released latch in SolidWorks that holds a 354 N spring load with zero-power reset, using leverage-based placement about the platform pivot to minimize latch force.</li>
-          <li>Verified the latch under worst-case loads through ANSYS stress and contact analysis, identifying the limiting failure mode and refining material selection and geometry for DFM.</li>
+          <li>Designed a solenoid-released latch in SolidWorks that holds a 330 N load and re-engages automatically on reset, using a 1° locking angle to keep the release force near 6 N.</li>
+          <li>Verified the latch through ANSYS stress and frictional contact analysis with fatigue checks, identifying the stepped shaft as the critical part with a minimum safety factor of 5.7.</li>
           <li>Led motion-sensor selection by evaluating encoder, IMU, and LVIT options, choosing a contactless LVIT to preserve measurement accuracy and aligning interfaces with cross-functional teammates.</li>
         </ul>
       </div>

@@ -1,8 +1,8 @@
 // Hero latch toggle: swap between the latched and released CAD views.
 (function () {
   var notes = {
-    latched: 'Holding 354 N with no power.',
-    released: 'A solenoid releases the hook, then it relocks itself.'
+    latched: 'Holding 330 N with no power.',
+    released: 'A 12 V solenoid swings the shaft out of the hook. It relocks when the platform is reset.'
   };
   var buttons = document.querySelectorAll('.seg button');
   var note = document.getElementById('latch-note');
